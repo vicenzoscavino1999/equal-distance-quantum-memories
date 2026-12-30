@@ -1,0 +1,378 @@
+{
+  "crossings": {
+    "tv_squared_ceiling_e12": 39315134824,
+    "minimum_triangle_slack_down_e12": 9559026,
+    "dual_masks": [
+      1,
+      8,
+      256,
+      32768
+    ],
+    "edge_partitions": [
+      {
+        "d": 481,
+        "sites": 2,
+        "cases": 5,
+        "nonzero": 3,
+        "smallest_down_e9": 929725393,
+        "worst": [
+          1,
+          0
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 481,
+        "sites": 3,
+        "cases": 15,
+        "nonzero": 10,
+        "smallest_down_e9": 909202760,
+        "worst": [
+          1,
+          0,
+          1
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 481,
+        "sites": 4,
+        "cases": 52,
+        "nonzero": 37,
+        "smallest_down_e9": 906112336,
+        "worst": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 481,
+        "sites": 5,
+        "cases": 203,
+        "nonzero": 151,
+        "smallest_down_e9": 904647220,
+        "worst": [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 481,
+        "sites": 6,
+        "cases": 877,
+        "nonzero": 674,
+        "smallest_down_e9": 903950802,
+        "worst": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 481,
+        "sites": 7,
+        "cases": 4140,
+        "nonzero": 3263,
+        "smallest_down_e9": 903619357,
+        "worst": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "simple_example_down_e9": 907385983
+      },
+      {
+        "d": 481,
+        "sites": 8,
+        "cases": 21147,
+        "nonzero": 17007,
+        "smallest_down_e9": 903461518,
+        "worst": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 721,
+        "sites": 2,
+        "cases": 5,
+        "nonzero": 3,
+        "smallest_down_e9": 930199414,
+        "worst": [
+          1,
+          0
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 721,
+        "sites": 3,
+        "cases": 15,
+        "nonzero": 10,
+        "smallest_down_e9": 910136645,
+        "worst": [
+          1,
+          0,
+          1
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 721,
+        "sites": 4,
+        "cases": 52,
+        "nonzero": 37,
+        "smallest_down_e9": 907064195,
+        "worst": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 721,
+        "sites": 5,
+        "cases": 203,
+        "nonzero": 151,
+        "smallest_down_e9": 905607550,
+        "worst": [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 721,
+        "sites": 6,
+        "cases": 877,
+        "nonzero": 674,
+        "smallest_down_e9": 904915147,
+        "worst": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "simple_example_down_e9": null
+      },
+      {
+        "d": 721,
+        "sites": 7,
+        "cases": 4140,
+        "nonzero": 3263,
+        "smallest_down_e9": 904585610,
+        "worst": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "simple_example_down_e9": 908330880
+      },
+      {
+        "d": 721,
+        "sites": 8,
+        "cases": 21147,
+        "nonzero": 17007,
+        "smallest_down_e9": 904428680,
+        "worst": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "simple_example_down_e9": null
+      }
+    ]
+  },
+  "posterior": {
+    "graph_laws": 5,
+    "endpoints": 65
+  },
+  "circuits": {
+    "geometries": 50,
+    "whole_rounds": 13,
+    "intermediate_4rounds": 32,
+    "incident_P": 827800,
+    "incident_Q": 1313418,
+    "stim_cases": 7,
+    "stim_signatures": 9671
+  },
+  "low_noise": {
+    "uncompressed_states": 23549,
+    "start": 157019473,
+    "min_slack": 999540197567
+  },
+  "horizon_5": {
+    "stages": [
+      [
+        0,
+        1,
+        16,
+        0
+      ],
+      [
+        1,
+        16,
+        184,
+        72
+      ],
+      [
+        2,
+        184,
+        2020,
+        924
+      ],
+      [
+        3,
+        2020,
+        21328,
+        10992
+      ],
+      [
+        4,
+        21328,
+        221420,
+        119828
+      ]
+    ],
+    "all_candidates": 376784,
+    "bounds": [
+      {
+        "J": 10,
+        "g": 24,
+        "d": 481,
+        "margin": 619461551095,
+        "v0": 353880861,
+        "vmin": 129716333,
+        "ratio_up_e8": 99995505,
+        "upper_up_e20": 3612456229252221515,
+        "discard_floor_e9": 137498088
+      },
+      {
+        "J": 15,
+        "g": 24,
+        "d": 721,
+        "margin": 507570161972,
+        "v0": 334820502,
+        "vmin": 122059958,
+        "ratio_up_e8": 99995843,
+        "upper_up_e20": 777843766347670,
+        "discard_floor_e9": 430286274
+      }
+    ]
+  },
+  "horizon_8": {
+    "stages": [
+      [
+        0,
+        1,
+        16,
+        0
+      ],
+      [
+        1,
+        16,
+        184,
+        72
+      ],
+      [
+        2,
+        184,
+        2020,
+        924
+      ],
+      [
+        3,
+        2020,
+        21328,
+        10992
+      ],
+      [
+        4,
+        21328,
+        221420,
+        119828
+      ],
+      [
+        5,
+        221420,
+        2270788,
+        1271932
+      ],
+      [
+        6,
+        2270788,
+        23098650,
+        13233958
+      ],
+      [
+        7,
+        23098650,
+        233519346,
+        136059054
+      ]
+    ],
+    "all_candidates": 409830512,
+    "bounds": [
+      {
+        "J": 6250,
+        "g": 6,
+        "d": 75001,
+        "margin": 183232246164,
+        "v0": 280776566,
+        "vmin": 5189303,
+        "ratio_up_e8": 99964724,
+        "upper_up_e20": 48,
+        "discard_floor_e9": 430303999
+      },
+      {
+        "J": 3750,
+        "g": 6,
+        "d": 45001,
+        "margin": 353604575846,
+        "v0": 270518918,
+        "vmin": 5981863,
+        "ratio_up_e8": 99940901,
+        "upper_up_e20": 942443359068,
+        "discard_floor_e9": 430303978
+      }
+    ]
+  }
+}

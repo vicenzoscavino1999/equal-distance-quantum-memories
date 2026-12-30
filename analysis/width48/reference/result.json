@@ -1,0 +1,49 @@
+{
+  "A": {
+    "label": "A",
+    "N": 131072,
+    "T": 65536,
+    "seed": 4825614093766,
+    "cap": 250000,
+    "matching_failures": 2340,
+    "successes": 1854,
+    "weighted_percent": 1.4167190211368654,
+    "bernoulli_percent": 1.41448974609375,
+    "n_mixed": 2332,
+    "seconds": 154.08388099999866,
+    "graph": "e86ec4edab1c455e1101e8c23061c1d52253a30cb5f8ded985628d3ea0b73f58",
+    "draws": "3c8b828f03bbc2eebea6d093c26f037ad5480a61f030bd0fc558b55b2f8533cd",
+    "counts": "d706fd84f2591444934c1321c31ab4d0e4e7d2a144df94b40f8def6458ac2270",
+    "coins": "1f25679efd3fd191f98f8ee77d5f1b6c50cf6fd036ff526612f8e623c34ba602",
+    "total_steps": 24969172838,
+    "interrupted": 17359
+  },
+  "B": {
+    "N": 131072,
+    "k": 1446,
+    "seed": 4825614093767,
+    "draws": "1ab0a07b0702eec11fbfa7385493734f4d5ac296c8485e98b4d864aa2f99aac4",
+    "flags": "ebf6c7504e13be303df838999dcbbba2c32c5ba059316b250e962783e8df2971",
+    "seconds": 31.243755700008478
+  },
+  "decision": {
+    "L": "2893462445233248080739/219902325555200000000000",
+    "U": "2628450175305481199333/219902325555200000000000",
+    "L_A_pct": 1.31579,
+    "U_B_pct": 1.19529,
+    "gap_pp": 0.1205,
+    "confidence": 0.998,
+    "critical": true,
+    "archived_test": true,
+    "edges": [
+      6337,
+      7081
+    ],
+    "relative_lower_pct": 9.15
+  },
+  "python": "3.12.10",
+  "pm": "2.4.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "design_sha": "672f80e57cb8dcba0a1bb97e779b3fa507b33494e55fe7a2d42ea5a11c09420e"
+}

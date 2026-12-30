@@ -1,0 +1,23 @@
+{
+  "A": {
+    "effective_distance": 25,
+    "n": 6337,
+    "classes": 41,
+    "max_degree": 100,
+    "sha": "e86ec4edab1c455e1101e8c23061c1d52253a30cb5f8ded985628d3ea0b73f58"
+  },
+  "B": {
+    "effective_distance": 13,
+    "n": 7081,
+    "classes": 47,
+    "max_degree": 200,
+    "sha": "d8a60333d8f211bbb53ff3287e2a669b1606960e790c10a96037f336b16b0909"
+  },
+  "direct": {
+    "A_successes": 1854,
+    "B_errors": 1446,
+    "lower": "2893462445233248080739/219902325555200000000000",
+    "upper": "2628450175305481199333/219902325555200000000000",
+    "integer_tails": "verified"
+  }
+}

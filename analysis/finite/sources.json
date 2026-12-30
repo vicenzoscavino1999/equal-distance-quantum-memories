@@ -1,0 +1,34 @@
+{
+ "X": {
+  "groups": [
+   41112,
+   43413
+  ],
+  "nd": 12,
+  "logical_bits": 6,
+  "columns": 78,
+  "joint_rows_sha256": "9cf9e02cca21ee2a2759372b0ae70ba840eed12995ab0b1f6ea690aa747a134d",
+  "blocks": 85,
+  "source_hashes": {
+   "18_6_3/Set_decoder_para_18_6_3.pkl": "fe804008797f7d7e9c2870679cdbf3457f7c033abcc09a81e5519b932e1d1ad2",
+   "18_6_3/Experimental_results/Logical_X_num_cycles_1.mat": "d8c2435f7bfe5ad0dc65e9e0fc3016616e36e8b915fce2833aba0d67545cc8db",
+   "18_6_3/Experimental_data/remove_leakage_ldpc_test_result_logical_X_cycle_num=1": "1430a757e5b6049f5de61a4cde1a7431354083ba735cc509d7d41145cfab09ac"
+  }
+ },
+ "Z": {
+  "groups": [
+   36179,
+   41218
+  ],
+  "nd": 12,
+  "logical_bits": 6,
+  "columns": 78,
+  "joint_rows_sha256": "275fe094029a0e59fcfa427d10d9e772af385909f85d985a69f47305f2efd9b3",
+  "blocks": 78,
+  "source_hashes": {
+   "18_6_3/Set_decoder_para_18_6_3.pkl": "fe804008797f7d7e9c2870679cdbf3457f7c033abcc09a81e5519b932e1d1ad2",
+   "18_6_3/Experimental_results/Logical_Z_num_cycles_1.mat": "293f802512b962c5a819c6cdbe473e894646f8ed652e9347ce70a8d279560cb4",
+   "18_6_3/Experimental_data/remove_leakage_ldpc_test_result_logical_Z_cycle_num=1": "d3f1f6fe6f3919d825a84002ec0e1b309422502e03be9beeacfacd529a29ab4f"
+  }
+ }
+}

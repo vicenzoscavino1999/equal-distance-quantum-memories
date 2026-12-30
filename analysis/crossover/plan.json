@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "d": 25,
+  "T": 25,
+  "description": "Combined Z record, 24 bits per slice. P is 24 x 1. Q is 8 x 3. Full retention. Rates in units of 1/100000. Eight one-sided inferences with log budget 7 each. No exploratory observations enter this sample. The two additional rates only sharpen the bracket if separated.",
+  "logcharge": 7,
+  "numeric_allowance": "1/100000000",
+  "rng": "Philox",
+  "cases": [
+    {
+      "p": 80,
+      "lower": "Q",
+      "parts": [
+        8,
+        8,
+        9
+      ],
+      "N": 325000,
+      "seed": 2826180101,
+      "upper": "P",
+      "trials": 600000,
+      "matchseed": 2826180102
+    },
+    {
+      "p": 170,
+      "lower": "P",
+      "parts": [
+        12,
+        13
+      ],
+      "N": 32000,
+      "seed": 2826180201,
+      "upper": "Q",
+      "trials": 130000,
+      "matchseed": 2826180202
+    },
+    {
+      "p": 85,
+      "lower": "Q",
+      "parts": [
+        8,
+        8,
+        9
+      ],
+      "N": 400000,
+      "seed": 2826180301,
+      "upper": "P",
+      "trials": 650000,
+      "matchseed": 2826180302
+    },
+    {
+      "p": 165,
+      "lower": "P",
+      "parts": [
+        12,
+        13
+      ],
+      "N": 45000,
+      "seed": 2826180401,
+      "upper": "Q",
+      "trials": 180000,
+      "matchseed": 2826180402
+    }
+  ]
+}
