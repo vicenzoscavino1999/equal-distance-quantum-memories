@@ -1,11 +1,23 @@
-"""Independent panel fixed after 300 preliminary draws. One-sided simultaneous confidence 99.9%."""
-from intermediate import *
+"""Whole layers and strips in Figure 3 and Table S3.
+
+Each one-sided tail has probability 1/20,000. Together with the switch
+in switch.py these give 30 limits with at least 99.8% joint coverage.
+"""
 from concurrent.futures import ProcessPoolExecutor
+import json
+import math
 from math import isqrt
+from pathlib import Path
+import sys
+
+from scipy.stats import beta
+from intermediate import F, run
+
+PANEL = Path(__file__).with_name("panel.json")
 BUDGET=20000
 SIZES=tuple(range(13,122,12))
 N=20000
-assert 2*len(SIZES)*1000==BUDGET
+assert 2*len(SIZES)*1000==BUDGET and 3*len(SIZES)*500<=BUDGET
 DEN=10**6
 def task(z):
     d,g=z
@@ -47,13 +59,13 @@ def report(rows):
         print(result)
     return out
 if __name__=='__main__':
+    ref=json.loads(PANEL.read_bytes())
     if '--replay' in sys.argv:
         with ProcessPoolExecutor(max_workers=4) as pool:
             rows=list(pool.map(task,[(d,g) for d in SIZES[::-1] for g in (1,6)]))
     else:
-        rows=json.loads(Path('panel.json').read_text())['data']
+        rows=ref['data']
     results=report(rows)
-    ref=json.loads(Path('panel.json').read_text())
     assert results==ref['bounds']
     assert [[t[k] for k in ('d','g','x','n','seed','edges','k','digest')] for t in rows]==[[t[k] for k in ('d','g','x','n','seed','edges','k','digest')] for t in ref['data']]
     assert {r['d'] for r in rows}==set(SIZES) and len(rows)==len(SIZES)*2

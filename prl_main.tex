@@ -23,128 +23,126 @@
 \author{Vicenzo Scavino Alfaro}
 \affiliation{Independent Researcher, Lima, Peru}
 \begin{abstract}
-The effective distance of a quantum memory counts the fewest faults needed to flip a logical bit undetected. We compare two readouts of the same memory with equal distance, the same number of bits per round and identical final messages. One reports the parity of each layer of checks in every round. The other resolves smaller groups in earlier rounds, revealing pairs of detections that otherwise cancel. We study a family of rotated surface codes in a window where circuit noise scales inversely with distance. We prove that the optimal error approaches one half for the first readout and falls exponentially for the second. At distance 121 with six groups, separate bounds show that the error gap with all shots retained exceeds \(41.58\) percentage points. To match the second readout's accuracy, the first must discard more than \(98\%\) of shots (joint 99.8\% confidence).
+Changing only how a quantum memory reports earlier measurements can increase its noise tolerance by a factor that grows logarithmically with code distance. For a rotated surface code of odd distance \(d\), we compare two readouts that preserve distance \(d\) and send \(d-1\) bits in each of \(d\) rounds. Both end with one parity per layer of checks. One sends these parities throughout. The other switches to whole layers after reporting smaller groups near a boundary. The groups reveal pairs of changes that cancel within a layer. With optimal decoding at fixed logical error and all trials retained, refining the groups as \(d\) grows raises noise tolerance from order \(1/d\) to order \((\ln d)/d\). Both scales vanish. We derive the leading coefficient of the larger scale for this circuit. Even the full earlier record cannot raise it. At distance 241 the switch tolerates over 70\% more noise at 10\% logical error (99.9\% confidence).
 \end{abstract}
 \maketitle
 \onecolumngrid
 \noindent\begin{minipage}{\textwidth}\makeatletter\def\@captype{figure}\makeatother
 \centering
 \includegraphics[width=\textwidth]{figures/figure1.pdf}
-\caption{What can 12 bits reveal? (a) A parity bit distinguishes even from odd. Two detections cancel within a layer but remain visible in separate groups. (b) Each colored block sends one bit. At \(d=13\), \(P\) covers all 12 layers. \(Q\) splits each of four layers near the marked boundary (black) into three groups. \(M\) switches from \(Q\) to \(P\) for the final reading. The last column gives optimal error limits for growing \(d=2gj+1\), fixed \(g\ge24\) and \(0.0763\le p(d+1)\le0.078\).}
+\caption{What reaches the decoder. (a) Two changes in one layer cancel in its parity. Separate groups reveal both. (b) Each colored block sends one bit. At \(d=13\), \(P\) covers all 12 layers. The strip \(Q\) splits each of the four layers nearest the marked boundary (black) into three groups. Switching from \(Q\) to \(P\) at the last reading gives \(M\) the same final message and distance as \(P\). (c) The error limits are for a growing family \(d=2gj+1\) with fixed \(g\ge11\) groups per strip layer and \(0.0763\le(d+1)p\le0.078\).}
 \label{fig:geometry}
 \end{minipage}\par\medskip
 \twocolumngrid
 
 \begin{figure*}[t]
+\centering
 \includegraphics[width=\textwidth]{figures/figure2.pdf}
-\caption{The cost of losing spatial detail. (a) Lower bound for \(P\) and upper bounds for \(M\) and \(Q\) on optimal error with all shots kept. Where blue lies above orange, \(M\) outperforms \(P\) at equal distance. (b) Lower bound on mean attempts per kept shot for \(P\) to match the accuracy of \(M\) with all shots kept. Six groups per strip layer, \(d\) rounds and \(d-1\) bits per round. Noise decreases with size to keep \(0.0763\le p(d+1)\le0.078\). Dashed lines guide the eye. Joint confidence 99.8\% (Sec.~S3).}
-\label{fig:scale}
+\caption{Noise tolerance at 10\% logical error with all shots retained. (a) Under matching, the tolerated noise multiplied by \(d+1\) rises for the switch \(M\) and stays nearly constant for repeated whole layers \(P\). Independent preliminary samples determined the group count at each size. (b) Circles show the estimated ratio \(M/P\) under matching. Bars in both panels give simultaneous 95\% intervals for crossings interpolated between tested rates. Triangles give lower bounds on the ratio for optimal decoding without interpolation (joint 99.9\% confidence). The dashed line marks equal tolerance.}
+\label{fig:curve}
 \end{figure*}
 
-Which details of local measurements reveal a global change? A surface code stores a logical bit across a patch of qubits. A decoder uses repeated local measurements, called checks, to infer whether the bit has flipped.
+A quantum memory spreads a logical bit over a patch of qubits. Repeated local measurements, called checks, reveal signs of faults. A decoder uses this history to decide whether the logical bit flipped. Which details should reach the decoder when the link can carry only a fraction of the record?
 
-At distance \(d=25\) over 25 rounds with \(0.2\%\) noise, the record has over 1,037 bits of entropy. A link carrying 24 bits per round supplies 600. Even buffering across independent trials cannot close this gap for lossless compression \cite{afs,cryozip,icepack,shannon} (Sec.~S2 \cite{supplement}). Inferring one bit may require far less \cite{modular,predecoder,bounded}.
+In 25 rounds of a distance-25 surface code, the 312 \(Z\) checks yield 7,800 bits with combined readout. A link carrying 24 bits per round transmits 600. Lossless compressors exploit sparse changes \cite{afs,cryozip,icepack}. We select information for the logical decision \cite{modular,predecoder,bounded} under a fixed budget each round, without buffering variable-length messages (Sec.~S1 \cite{supplement}).
 
-My \emph{et al.}~\cite{myparity} showed that row or column parities can preserve effective distance while losing spatial detail [Fig.~\ref{fig:geometry}(a)]. Distance counts faults in the shortest undetected logical flip. For each logical value, an optimal decoder sums the probabilities of \emph{all} compatible histories. Adapting codes to noise can favor lower distance \cite{su,zen}, and decoding can change the error exponent \cite{hernando}.
+Checks between neighboring rows of data qubits form a layer. Its parity is the sum of its outcomes modulo two. My \emph{et al.}~\cite{myparity} showed that one parity per layer can preserve effective distance, the fewest faults that can hide a logical flip. Their protocol allows more information at the endpoints. At distance \(d\) we send \(d-1\) bits in every round, including the last.
 
-We show when preserving distance fixes the final message up to relabeling. At fixed circuit and bandwidth, changing only the spatial resolution of earlier reports can turn a nearly random guess into exponentially reliable inference [Fig.~\ref{fig:geometry}(b)].
+The last message alone can protect distance. What should the earlier bits convey? Two changes can cancel in a layer parity [Fig.~\ref{fig:geometry}(a)]. An optimal decoder weighs all histories consistent with its record \cite{su,zen,hernando}. We resolve smaller groups near a boundary before switching to whole layers [Fig.~\ref{fig:geometry}(b)]. Measurement timing can affect reliability \cite{timingHaug}. We fix the circuit, timing and last message to isolate the effect of the earlier reports.
 
-\textit{What the decoder sees.}---In a rotated surface-code \(Z\) memory \cite{tomita,stim}, locations fail independently at rate \(p\). Depolarization acts after Clifford gates and on data before each round. Flips occur after resets and before measurements. Detectors record check changes. Combined readout adds the last two modulo two, leaving \(T\) differences from zero to checks inferred from noisy data.
+\textit{What the decoder sees.}---We study a rotated surface-code \(Z\) memory \cite{tomita,stim}. Locations fail independently at rate \(p\), with depolarization after Clifford gates and on data before each round, and flips after resets and before measurements. A detector records a change in a check outcome. Combining the last two detector slices modulo two leaves \(T\) differences \(\Delta_t=m_t\oplus m_{t-1}\). Here \(m_0=0\), \(m_t\) lists the check outcomes for \(1\le t<T\), and \(m_T\) is inferred from noisy data measurements.
 
-A history \(f\) with \(w(f)\) faults gives a detector record \(Hf\) and logical flip \(Lf\) by binary linear maps \cite{spacetime}. A linear encoder sends \(Y_A=AHf\). Using the same \(b\)-bit map in all \(T\) rounds gives \(A=I_T\otimes A_{\rm sp}\). The effective distance is
+Binary linear maps take a fault history \(f\) to its detector record \(Hf\) and logical flip \(Lf\) \cite{spacetime}. Its weight \(w(f)\) counts faulty locations, even when one affects several checks.
+
+For a repeated \(b\)-bit linear map \(A_{\rm sp}\), summing the reports \(A_{\rm sp}\Delta_j\) through round \(t\) modulo two recovers \(A_{\rm sp}m_t\). Changing maps can break this equivalence.
+
+Write the linear record as \(Y_A=AHf\). For repeated parities \(A=I_T\otimes A_{\rm sp}\) on differences. For reports of readings, \(A\) includes the cumulative sum. The effective distance is
 \begin{equation}
  d_A=\min\{w(f):AHf=0,\ Lf\ne0\}.
  \label{dist}
 \end{equation}
-The decoder predicts the likelier bit given \(Y_A\). Keeping the most confident fraction \(q\) of shots minimizes their error \(R_A(q;p)\), with ties split at random \cite{reject,smith}. We omit \(p\) when fixed.
+Given \(Y_A\), the optimal decoder predicts the more probable logical bit. Write \(R_A(q;p)\) for the smallest error probability on a retained fraction \(0<q\le1\) of trials. The decoder keeps its most confident predictions and splits ties at random \cite{reject,smith}. We omit \(p\) when fixed.
 
-\textit{When distance predicts error.}---Split a shortest undetected logical flip as evenly as possible. Both parts give the same message but opposite bits. At full retention the error is at least the probability of the rarer history. If minimum-weight decoding fails, the true and inferred weights sum to at least \(d_A\), and the true weight is at least as large as the inferred one. Thus on a fixed circuit
+\textit{When distance predicts error.}---Split a shortest undetected logical flip as evenly as possible into two histories. Their messages agree and their logical bits differ. At full retention, even the optimal decoder errs at least as often as the rarer history occurs. Conversely, minimum-weight decoding corrects fewer than \(d_A/2\) faults. A wrong correction would combine with the faults to hide a flip of weight below \(d_A\). Thus on a fixed circuit
 \begin{equation}
  R_A(1)=\Theta\!\left(p^{\lceil d_A/2\rceil}\right)
  \quad(p\to0).
  \label{power}
 \end{equation}
-At fixed \(0<q<1\), almost all retained shots eventually have zero message and the exponent becomes \(d_A\) \cite{english,chen}. In a finite linear family of maximum distance \(D\), every optimum has distance \(D\) or \(D-1\) at sufficiently low noise, even if \(q\) varies with \(p\) (Theorem~S1). This range can shrink with \(d\).
+Equation~(\ref{power}) holds as noise decreases on a fixed patch. We now fix the target error and let the patch grow. Both the number of competing histories and their probabilities then change.
 
-\textit{The final message.}---One parity per layer (\(P\)) preserves distance \cite{myparity}. Protection is \emph{uniform} if changing fewer than \(d\) locations in any history cannot flip the logical bit while preserving its message. For linear readouts this is \(d_A\ge d\) by Eq.~(\ref{dist}).
+\textit{The final message.}---Let \(P\) take one parity per layer. Each bit of \(Pm_T\) tells whether two neighboring rows have different error parities \cite{myparity}. For example, both \(010\) and \(101\) give \(11\). In general the decoder must choose between two complementary patterns. The first row's error parity gives the logical flip. Changing that bit at fixed \(Pm_T\) changes every row parity. One fault affects at most one such parity, so \(Pm_T\) alone protects distance \(d\) (Sec.~S1).
 
-For odd \(d\) and \(b=d-1\), uniform protection forces any function of the final reading or final difference alone to convey \(P\) up to relabeling (End Matter). Repeating it without memory gives the error curve of \(P\), even for nonlinear encoders. Correcting \((d-1)/2\) faults from a clean circuit is weaker (Sec.~S2).
+Call this protection \emph{uniform} if changing fewer than \(d\) locations in any history cannot flip the logical bit while preserving the record. For linear maps this means \(d_A\ge d\) by Eq.~(\ref{dist}). For nonlinear maps it requires comparing histories on every fault background.
 
-Sending \(P\) on the final \emph{reading} forces an invisible logical flip to cross all \(d\) rows, ensuring distance \(d\) whatever the earlier messages (Sec.~S2).
+We prove a converse for odd \(d\) at \(b=d-1\). If the last word depends only on the final reading or only on the final difference, uniform protection forces it to convey \(P\) up to relabeling (End Matter). Repeating that function without memory gives the error curve of \(P\), even for nonlinear encoders.
 
-\textit{Why size matters.}---For \(m\) independent rate-\(p\) flips, even parity is more likely than odd by \((1-2p)^m\). The \(d-1\) layers have \((d+1)/2\) checks each, suggesting the Bacon--Shor scale \(x=p(d+1)\) \cite{napp}.
+\textit{Resolving the two patterns.}---Since the candidates disagree in every row, evidence about any row helps distinguish them. This lets us concentrate earlier reports on a strip near the first row.
 
-In one round at fixed \(x\), majority vote distinguishes two complementary row patterns with exponentially small error. Over \(d\) rounds, fault paths can also move in time.
+The strip \(Q_g\) divides each of the first \(h=2\lfloor(d-1)/(2g)\rfloor\) layers into \(g\) balanced groups and sends their parities. Spare bits report individual checks (Sec.~S2). The switch \(M_g\) sends \(Q_gm_t\) for \(t<T\) and \(Pm_T\) at the end. It matches repeated \(P\) in width, rank, distance and final message. The distinction between readings and differences matters here. When \(hg=d-1\), both repeating \(Q_g\) and switching on differences give distance \(h+1\) (Sec.~S1).
 
-\textit{Theorem (scale and reversal).} Take \(T=d\), \(0<p<1/2\) and common retention \(q\in[q_0,1]\) with fixed \(q_0>0\). The first rate \(p_r\) at which \(R_P(q;p)\) reaches a fixed \(0<r<1/2\) scales as \(1/d\). For all sufficiently large odd \(d\),
+\textit{Origin of the logarithm.}---As a patch grows, it provides more rows to observe, but each parity combines more noisy outcomes. For \(m\) independent flips of rate \(p\), the probability of even parity exceeds that of odd parity by \((1-2p)^m\). This bias decays with length, as in Bacon--Shor codes \cite{napp}.
+
+Each row casts a vote for the pattern more consistent with the earlier readings. Its bias is the difference between the probabilities of even and odd row parity given those readings. Two uncertainties persist even with the full earlier record. The final measurement adds noise, and distinct faults just before it can leave identical evidence while changing different rows.
+
+How many weak votes make a reliable decision? For independent weak votes weighted by their biases, the squared signal-to-noise ratio is approximately the sum of the squared biases. Here neighboring votes share faults. We reveal all faults outside the two sources of uncertainty and bound the remaining dependence (Sec.~S2). Near the transition the mean squared bias of an interior vote scales as \(\exp(-dp/c_*)\). The total \(d\exp(-dp/c_*)\) is of order one when \(dp/c_*=\ln d+O(1)\). This balance sets the logarithmic scale. The fault rates and gate order give \(c_*=585/12004\) for this circuit (End Matter).
+
+\textit{Theorem (noise tolerance, Secs.~S2 and S4).}---Fix a logical error target \(0<r<1/2\) and keep all shots. Let \(p_r\) be the largest noise rate up to which the best allowed encoder and decoder keep the error at or below \(r\). Take \(T=d\) odd, combined readout, \(d-1\) bits per round and final message \(Pm_T\). For all sufficiently large \(d\), repeated \(P\) satisfies
 \begin{equation}
- 0.013 < (d+1)p_r < 0.0763 .
+ 0.013<(d+1)p_r(P)<0.0763.
  \label{scale}
 \end{equation}
-
-For \(d=2gj+1\), the strip \(Q_g\) divides each of the \(2j\) layers nearest the marked boundary into \(g\) balanced contiguous groups [Fig.~\ref{fig:geometry}(b), Sec.~S2]. It sends \(d-1\) bits per round at reduced distance \(2j+1\). For fixed \(g\ge6\), as \(j\) grows,
+For the earlier rounds we optimize either over disjoint groups within layers (\(p_r^{\rm group}\)) or over arbitrary predetermined linear maps acting on one reading at a time (\(p_r^{\rm lin}\)). With \(L_d=\ln d\),
 \begin{equation}
 \begin{aligned}
- R_P/R_{Q_g} &= O(e^{-c d}) && (x=0.001),\\
- R_{Q_g}/R_P &= O(e^{-c' d}) && (0.0763\le x\le 0.013g)
+ d\,p_r^{\rm group}/c_*&=L_d-2\ln L_d+O_r(1),\\
+ d\,p_r^{\rm lin}/c_*&=L_d-\ln L_d-\ln\ln L_d+O_r(1).
 \end{aligned}
-\label{inversion}
+\label{gain}
 \end{equation}
-with \(c,c'>0\) independent of \(j\) (Theorem~S2). Both errors vanish at \(x=0.001\), faster for \(P\). Grouping lowers the noise scale per parity to \(x/g\). In the second regime \(R_{Q_g}\) vanishes and \(R_P\) tends to \(1/2\).
+Comparing Eqs.~(\ref{scale}) and (\ref{gain}) gives the logarithmic gain. The two classes in Eq.~(\ref{gain}) differ in how many rows can vote. With order \((\ln d)^2\) groups per layer the strip covers order \(d/(\ln d)^2\) rows. Overlapping parities encode sparse changes across more rows. In either class one map repeated until the final reading attains the stated scale.
+
+A sender that can process the entire earlier record jointly can identify the most informative rows and report them in one \(d-1\)-bit message before the final reading. This recovers the limiting error curve of the full earlier record, with \(d\,p_r/c_*=L_d+O_r(1)\) (Sec.~S2).
+
+\textit{Can a wider link raise the coefficient?}---Allow \(K_d=\lfloor C\ln d\rfloor\) extra bits per round for fixed \(C>0\). Optimize every predetermined linear map, including the last, subject to distance \(d\). The second line of Eq.~(\ref{gain}) still holds up to its bounded term. Even with the full earlier record, optimizing the final map changes \(p_r\) by only \(o(1/d)\) relative to a final \(P\). Both statements hold for \(K_d=o(L_d\sqrt{\ln L_d})\) (Theorem~S2, Sec.~S3).
 
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{figures/figure3.pdf}
-\caption{All shots retained. (a) Above unity, repeating \(P\) gives higher optimal error at \(d=T=25\). Arrows indicate allowed ratios relative to \(Q_3\) (circles) or \(M_3\) (diamond). The bracket locates a \(P/Q_3\) crossing. Joint confidence exceeds \(\result{cxConf}\%\) below \(0.2\%\). Each comparison at \(0.2\%\) has separate 99\% bounds. (b) Each box summarizes a family of seven-bit maps on the same Kunlun shots. Green maps retain six sums, blue maps preserve distance three. The families share eight maps in \(Z\). Boxes span the middle half, white lines mark medians and whiskers show extrema.}
-\label{fig:comparison}
+\caption{Optimal error and the cost of discarding shots. (a) The lower bound for \(P\) lies above the upper bound for \(M\) from \(d=49\) among the sizes shown. The upper bound for \(Q\) uses the strip through the last round. (b) Lower bound on the mean number of attempts \(P\) needs per kept shot to match the accuracy of \(M\) at full retention. Each strip layer has six groups. The link carries \(d-1\) bits in each of \(d\) rounds, with \(0.0763\le (d+1)p\le0.078\). Dashed lines guide the eye. Joint confidence 99.8\% (Sec.~S5).}
+\label{fig:scale}
 \end{figure*}
 
-\textit{Keeping both advantages.}---A repeated linear map conveys equivalent information on readings and differences. Let \(M_g\) send \(Q_g\) for the first \(T-1\) readings and \(P\) for the last. It shares width, rank, distance \(d\) and final message with \(P\). Switching on differences reduces the distance (Sec.~S2).
+\textit{Tolerable noise on finite patches.}---Figure~\ref{fig:curve} fixes logical error at 10\% and keeps all shots. We plot \(x=(d+1)p\) so that a tolerance proportional to \(1/(d+1)\) appears flat. Preliminary trials selected the group count at each size. Fresh trials tested it. With minimum-weight matching \cite{pymatching}, the tolerated \(x\) stays between 0.042 and 0.045 for \(P\). For the switch it rises from 0.049 at \(d=25\) to 0.124 at \(d=241\).
 
-\textit{Theorem (value of the earlier messages).} For fixed \(g\ge24\), \(d=T=2gj+1\) and \(0.0763\le x\le0.078\),
+At \(d=241\), matching gives an estimated tolerance ratio of \(2.80\). For optimal decoding we can bound the ratio using two noise rates. At \(x=0.0702\), even the optimal decoder for \(P\) exceeds \(14.81\%\) error. At \(x=0.1194\), matching with only part of the \(M_6\) record already keeps error below \(9.06\%\). Optimal error is nondecreasing in the noise rate, so the tolerance ratio exceeds \(0.1194/0.0702\), a gain of over 70\%. The bounds favor the switch at all seven tested sizes from 73 to 241 [Fig.~\ref{fig:curve}(b), joint 99.9\% confidence, Table~S2].
+
+The complementary question fixes the noise and asks how far apart the two errors can be.
+
+\textit{Exponential separation.}---Fix any finite \(X\ge0.0763\) and \(g\ge\lceil140X\rceil\). Uniformly for \(0.0763\le x=(d+1)p\le X\),
 \begin{equation}
- R_P(1)=\tfrac12-O(e^{-c d}),\qquad
+ \tfrac12-R_P(1)=O(e^{-cd}),\qquad
  R_{M_g}(1)=O(e^{-c_gd})
  \label{opposite}
 \end{equation}
-with \(c,c_g>0\) (Theorem~S3). The final word tells which neighboring row parities agree. Two complementary patterns remain, one per logical value. Earlier group parities distinguish them by majority vote (End Matter).
+for some \(c,c_g>0\) (Theorem~S4). Even with optimal decoding, repeated \(P\) approaches random guessing while the error of \(M_g\) vanishes. One group count works across the interval. Reaching the higher noise scale of Eq.~(\ref{gain}) requires increasing the count with \(d\).
 
-\textit{Can discarding uncertain shots help?}---For repeatable trials and a target error \(0<r<1/2\), let \(q_A^*(r)\) be the largest fraction one can keep at error at most \(r\), or zero if none qualifies. In the window of Eq.~(\ref{opposite}), \(q_P^*(r)\) becomes exponentially small while \(M_g\) meets the target at full retention. Percolation limits retention for \(P\). In an auxiliary model, a path of erasures across the patch hides the bit. As its probability tends to one, the retention bound tends to zero (End Matter).
+\textit{The cost of discarding shots.}---When state preparation can be repeated, a decoder can trade attempts for accuracy by declining uncertain shots. For an unknown stored state, rejection loses the output. Let \(q_A^*(r)\) be the largest fraction of shots the decoder can keep at error at most \(r\), or zero if none qualifies. In the range of Eq.~(\ref{opposite}), \(q_P^*(r)\) becomes exponentially small while \(M_g\) meets the target at full retention. The proof uses an auxiliary model in which a path of erasures across the patch hides the bit. Its crossing probability bounds the confidence available to any decoder of \(P\) (End Matter).
 
-At \(0.310\le x\le0.312\) even the best record of \(P\) has conditional error above \(1\%\) for \(d=T=48j+1\). Yet \(Q_{24}\) stays below \(1\%\) keeping every shot from \(d=\result{stStart}\) (Corollary~S1).
+\textit{Six groups on finite patches.}---Over \(0.0763\le x\le0.078\), Eq.~(\ref{opposite}) guarantees the separation with eleven groups at large \(d\). Figure~\ref{fig:scale} tests six at finite sizes. Erasure crossings at the lower endpoint bound the optimal error of \(P\) from below. Matching at the upper endpoint bounds those of \(M_6\) and \(Q_6\) from above. Monotonicity extends these bounds throughout the interval. Among the sizes tested, \(M_6\) improves on \(P\) from \(d=49\) and \(Q_6\) from \(d=37\). Their mutual order remains open.
 
-\textit{How soon does the separation appear?}---For six groups we derive separate bounds in the window of Eq.~(\ref{opposite}). Erasure crossings bound the optimal error of \(P\) from below. Any specific decoder gives an upper bound on the minimum error. We use matching for \(Q_6\) and \(M_6\). Among sizes tested, \(Q_6\) improves on \(P\) from \(d=37\) and \(M_6\) from \(d=49\). Their mutual order remains open. At \(d=121\) the error with all shots kept is at least \(45.30\%\) for \(P\), at most \(3.72\%\) for \(M_6\) and at most \(0.51\%\) for \(Q_6\). To match the full-retention accuracy of \(M_6\), \(P\) needs at least 97 attempts per kept shot on average [Fig.~\ref{fig:scale}].
+At distance 121 and 0.063\% circuit noise, the optimal error with all shots kept is at least \(45.30\%\) for \(P\), at most \(3.72\%\) for \(M_6\) and at most \(0.51\%\) for \(Q_6\). The gap between \(P\) and \(M_6\) exceeds \(41.58\) percentage points. To match the full-retention accuracy of \(M_6\), \(P\) must discard more than \(98\%\) of shots. The retention bound \(q\le0.010305\) (End Matter) translates into at least 97 attempts per kept shot on average [Fig.~\ref{fig:scale}(b)].
 
-At \(d=37\) the order reverses at \(x=0.001\), where \(P\) beats \(Q_6\). For every odd \(d\ge481\), a deterministic bound favors a 24-group strip over \(P\) throughout the window of Fig.~\ref{fig:scale} (Sec.~S3).
+\textit{If the patch size can change.}---The gain above compares readouts on a given patch. A smaller patch can use the same link to report more detail. At 24 bits per round, \(d=7\) sends every \(Z\) check and \(d=13\) sends two parities per layer. Over 25 rounds, matching favored the larger patch at \(0.1\%\) noise (\(0.0032\%\) versus \(0.00795\%\)) and the smaller patch at \(0.2\%\) (\(0.1124\%\) versus \(0.34\%\), Table~S4). The order under optimal decoding is open.
 
-\textit{Varying noise on a fixed patch.}---At \(d=T=25\) with \(b=24\), only \(P\) and its equivalents among repeated linear maps attain exponent 13 in Eq.~(\ref{power}). The distance-nine strip \(Q=Q_3\) splits each of eight layers into groups of \(5,4,4\) detectors.
-
-At \(p=0.2\%\), \(x=0.052\) lies outside Eq.~(\ref{inversion}). Giving a decoder extra information can only lower its minimum error. We reveal 70 edge variables to the decoder of \(P\) and use matching on \(Q\) \cite{pymatching}. From 12,000 aided posterior calculations and 100,000 independent matching trials we obtain at joint 99\% confidence
-\begin{equation}
- R_P(1)\ge 15.8122\%,\quad R_Q(1)\le 10.0284\%.
- \label{sep}
-\end{equation}
-Even the aided receiver of \(P\) fares worse than matching on \(Q\). At 24 bits any repeated memoryless encoder preserving distance uniformly conveys exactly \(P\). Its receiver must discard at least \(18.66\%\) of shots to attain the full-retention accuracy of matching on \(Q\) (Sec.~S4). With all shots kept the optimal error gap exceeds \(\result{rbFull}\) percentage points throughout \(\result{rbLeft}\%\le p\le\result{rbRight}\%\) (Corollary~S2).
-
-Switching to \(P\) for the final reading restores distance 25. At \(0.2\%\) noise \(R_{M_3}(1)\le12.8248\%\), at least \(2.9874\) percentage points below \(R_P(1)\) (separate joint 99\% bound) [Fig.~\ref{fig:comparison}(a), Sec.~S4].
-
-The optimal errors of \(P\) and \(Q\) cross at least once between \(\result{cxLow}\%\) and \(\result{cxHigh}\%\). At 48 bits per round and \(p=0.2\%\), two parities on each of 24 layers (distance 25) give optimal error at least \(\result{mkLo}\%\). Four on each of 12 (distance 13) give at most \(\result{mkHi}\%\) (joint \(\result{mkConf}\%\) confidence, Sec.~S4).
-
-\textit{Choosing the patch.}---Each comparison so far used the same physical patch for both readouts. If we can choose a smaller patch, the same 24 bits per round carry all \(Z\) checks at \(d=7\) (97 qubits). Over 25 rounds at \(0.2\%\) noise, matching failed on \(0.1124\%\) of shots there versus \(9.771\%\) on the \(d=25\) strip (1,249 qubits). Under matching, a grouped \(d=13\) patch outperformed \(d=7\) at \(0.1\%\) but trailed at \(0.2\%\) (Table~S4). At equal effective distance, eight layer sums at \(d=9\) give lower optimal error than the 24-bit strip at \(d=25\) for all \(T\ge1\), \(0<p<1/2\) and \(0<q\le1\) (Lemma~S1 in Sec.~S5).
-
-\textit{When cancellation helps.}---A parity can hide a pair of detections [Fig.~\ref{fig:geometry}(a)] or remove shared noise. In one round of Kunlun's \([[18,6,3]]\) bicycle code, adding two six-bit readings modulo two cancels outcomes from shared auxiliary qubits \cite{kunlun,kunlundata}. For linear maps, keeping all six sums and distance three requires eight bits in \(X\) and seven in \(Z\) (Sec.~S6). We compare all 63 inequivalent ways to add a seventh parity to the sums with all seven-bit distance-three maps. Any wrong logical bit counts as a word error.
-
-In \(X\) all 63 extensions have distance two. On 84,525 leakage-filtered shots the worst made 1,827 fewer word errors than the best of 4,268 distance-three maps. In \(Z\) the families overlap. On 77,397 shots, 18 extensions outperformed all 19,001 distance-three maps [Fig.~\ref{fig:comparison}(b)]. These retrospective comparisons use model predictions and keep every shot.
-
-Pairing matters even at equal distance. On a simulated 144-qubit bicycle circuit at \(0.1\%\) noise, two 144-bit pairings of distance two differ in optimal word error by more than 1.26 percentage points. One is at most \(\result{bbHi}\%\) (99\% confidence), the other at least \(\result{bbLo}\%\) (deterministic bound, Sec.~S7).
-
-\textit{Outlook.}---In the surface code the last message protects distance. The reliability of a global prediction can then depend on which local fluctuations the earlier messages resolve. A sender given only changes in check readings can implement the switch at \(d=25\) with 16 bits of memory (Sec.~S2). How should a sender vary spatial resolution across rounds when both memory and bandwidth are limited?
+\textit{Outlook.}---The final message forces an undetected flip to span the patch. Earlier reports determine how many weak signals survive to identify that flip. A change in resolution lets the same link serve both purposes. A sender given only check differences needs 16 bits of memory to implement \(M_3\) at \(d=25\) (Sec.~S1). How much of the logarithmic gain survives with limited memory?
 
 \begin{acknowledgments}
 The author used a language model for proof exploration, numerical checks and editing, and takes responsibility for the arguments and results.
 \end{acknowledgments}
 
-\textit{Data availability.}---Kunlun data and parameters are public \cite{kunlundata}. The accompanying \texttt{PRL\_review.zip} provides derived data, circuit and map generators and code for the bounds, tables and figures.
-\nocite{aletWorm,ankerSequence,berthusenPartial,besagClifford,bojchevski,bravyiBB,chaoInclusive,cheng,critical,dentelskiQedo,gandyScott,gilesGoda,gushchin,heussen,kovalevGKS,land,leeRectangle,liStability,makurComparison,neyman,pwContraction,rametteLinks,rigby,roffe,roozbehaniExtremal,saade,scavinoBoundary,seip,structural,suwaShift,tobiasWorm,vijayHierarchy,weidmann}
+\textit{Data availability.}---The code and data are available on Zenodo (DOI~\mbox{\href{https://doi.org/10.5281/zenodo.25889408}{10.5281/zenodo.25889408}}) and \href{https://github.com/vicenzoscavino1999/equal-distance-quantum-memories/releases/tag/PRL-v2}{GitHub}. The archive includes circuit generators, simulation counts and numerical certificates, together with scripts to regenerate every table and figure in the Letter and Supplemental~Material.
+
+\nocite{ankerSequence,berthusenPartial,chaoInclusive,chen,clopper,english,entropyFlow,gushchin,klopschLev,linearSketch,lsProfile,makurComparison,poissonFlow,pwContraction,roozbehaniExtremal,scavinoBoundary,seip,vijayHierarchy}
 \appto{\bibfont}{\emergencystretch=1em}
 \bibliography{prl_refs}
 
@@ -153,44 +151,37 @@ The author used a language model for proof exploration, numerical checks and edi
 \begin{center}\textbf{END MATTER}\end{center}
 \twocolumngrid
 
-\textit{Why the last message is fixed.}---Color each final reading \(s\) by its message \cite{guptagraph}. Every \(s\) can follow a zero prefix. A path of data measurement errors to the unmarked boundary toggles any one detector. With this prefix the final difference also equals \(s\), and earlier messages agree by causality. Suppose a change at fewer than \(d\) locations leaves the prefix fixed, shifts \(s\) by \(u\) and flips the logical bit. Pauli multiplication realizes this change on every background, so \(s\) and \(s+u\) must differ in color.
+\textit{Why the last message is fixed.}---Think of the message as a color assigned to each final syndrome \(s\) \cite{guptagraph}. Every \(s\) can follow all-zero earlier readings because paths of measurement errors to the unmarked side toggle single detectors. Suppose fewer than \(d\) changes preserve the earlier readings, shift \(s\) by \(u\) and flip the logical bit. Pauli multiplication applies this change on every fault background. Uniform protection therefore requires different colors for \(s\) and \(s+u\).
 
-Final measurement errors along one data column trace a logical path of \(d\) edges. Only the first edge is marked, meaning it flips the logical bit. The rest of the path to the unmarked boundary gives \(d-1\) independent detector signatures spanning \(U\). For a nonempty subset \(J\) of these edges with sum \(u\), its complement in the full column gives \(u\) with a logical flip at cost \(d-|J|\). Thus the \(K=2^{d-1}\) points of \(s+U\) need distinct colors.
+A data column gives a logical path with one marked edge. Its \(d-1\) other edges span a space \(U\) of dimension \(d-1\). For any nonempty subset \(J\) of them with sum \(u\), its complement in the column realizes \(u\) with a logical flip at cost \(d-|J|\). Thus \(s+U\) needs all \(2^{d-1}\) colors.
 
-Let \(z\) toggle two neighbors in a layer. Take adjacent columns through them as in Sec.~S3, with \(U\) from the first. For every nonzero \(u\in U\) we can also produce \(u+z\) with a logical flip at cost below \(d\). For \(|J|\ge2\), add one lateral fault at closure. For \(|J|=1\), the complement retains at least one edge incident to the first detector. Move its measurement error to the second column, preserving its other endpoint and mark.
+Let \(z\) toggle neighbors in a layer. Use adjacent columns through them (Sec.~S1), with \(U\) from the first. For every nonzero \(u\in U\) we can also realize \(u+z\) with a logical flip below cost \(d\). For \(|J|\ge2\) add one lateral fault at closure. For \(|J|=1\) the complement retains an edge incident to the first detector. Move its measurement error to the second column, keeping its other endpoint and mark.
 
-Thus \(s+z\) must avoid the \(K-1\) colors of \(s+u\) for \(u\ne0\), leaving the color of \(s\) (Tucker's second rule \cite{tuckerColor,daneshgarColor}). Neighboring pairs generate \(\ker P\). Its \(K\) cosets are therefore exactly the color classes. Inverting the labels recovers all layer parities when the encoder repeats.
+This leaves only the color of \(s\) for \(s+z\) (Tucker's second rule \cite{tuckerColor,daneshgarColor}). Such pairs generate \(\ker P\), whose cosets are therefore the color classes.
 
-\textit{From parity noise to logical error.}---After exact factorization (Sec.~S3) each edge of the projected graph flips independently with probability \(\pi_e\) and bias \(\rho_e=1-2\pi_e\). For a bulk spatial edge of \(P\),
+\textit{The bias of a row vote.}---At an interior check just before the last reading, three types of fault leave the same earlier evidence. Their leading rates are in the ratio \(27:8:4\). The temporal branch crosses neither adjacent row. The two diagonal branches cross one row each. Given a single such fault, the two crossing probabilities are \(8/39\) and \(4/39\) to leading order. A crossing probability \(z\) gives sign bias \(1-2z\), here \(23/39\) and \(31/39\). Including independent noise at the last reading and averaging squared biases gives
 \[
- \rho_e=(1-4p/3)^d(1-16p/15)^{(5d-3)/2}
- \ \longrightarrow\ e^{-4x}.
+ c_*^{-1}=\frac{268}{15}
+ +\frac{13}{5}\left[2-\left(\frac{23}{39}\right)^2
+ -\left(\frac{31}{39}\right)^2\right].
 \]
-In the bulk, the intensities \(-\log\rho_e\) for spatial, temporal and the two diagonal edge types approach \(x\) times \(4,18/5,16/15,8/15\), respectively. Within a group the scale becomes \(x/g\). Each vertex meets only a bounded number of edges between groups, each of intensity \(O(p)\).
+Noise at the final reading suppresses residual dependence between neighboring votes (Sec.~S2). A minimum-cardinality correction of the earlier record estimates each row's orientation and ambiguity. Weighting the votes by their estimated biases limits the loss from grouping to order \((dp)^2/g\) per interior row. Overlapping parities recover sparse changes in order \(\ln d\,\ln\ln d\) bits per layer. An entropy bound gives the matching converse.
 
-\textit{Upper bound for the strip.}---If a minimum-cost correction fails, its symmetric difference with the error contains a crossing \cite{dennisTopologicalMemory}. We adapt Tomar's labelled paths \cite{tomarWeightedPaths,tomarOptimal} to exclude locally suboptimal corrections. Restarting the test at group changes gives a contracting path count for \(x/g\le0.013\) at large \(d\).
+\textit{Extra width at the final reading.}---Each data column gives a path of \(d\) final measurement flips that hide a logical flip. For a distance-preserving linear readout with \(K_d\) extra bits, a common projection leaves at least \(d-K_d\) independent steps in the same order in every column (Lemma~S1). Near the transition, noise masks the remaining directions (Sec.~S3).
 
-\textit{Lower bound for repeated \(P\).}---The posterior bias is the difference between the probabilities of the two logical values given the record. Replacing each edge channel by one revealing its input with probability \(\rho_e^2\) and erasing it otherwise can only increase the mean squared bias \cite{pwPercolation,abbeBoixPercolation,bounded}. An erased crossing makes the two signs equiprobable. Thus the original mean square is at most the probability \(\mathcal D\) of no erased crossing. At \(x=0.0763\) one diagonal orientation suffices for supercritical triangular percolation at large \(d\) \cite{grimmettManolescuInhomogeneous}, so \(\mathcal D\) decays exponentially.
+\textit{From parity noise to logical error.}---The projected circuit has independent edge flips of bias \(\rho_e=1-2\pi_e\) (Sec.~S1). For a bulk spatial edge of \(P\),
+\(\rho_e=(1-4p/3)^d(1-16p/15)^{(5d-3)/2}\to e^{-4x}\).
+The spatial, temporal and two diagonal edge intensities \(-\ln\rho_e\) approach \(x\) times \(4,18/5,16/15,8/15\), respectively. Within groups the scale is \(x/g\). Intergroup edges have intensity \(O(p)\) and bounded degree.
 
-Error at most \(r\) requires mean absolute bias at least \(1-2r\) on retained shots. Cauchy--Schwarz gives \(q(1-2r)^2\le\mathcal D\) (Sec.~S3). In Fig.~\ref{fig:scale} we sample erasures. At \(d=121\), the simultaneous limits \(\mathcal D\le0.008829\) and \(R_{M_6}(1)\le0.037169\) give \(q\le0.010305\) for \(P\) to match \(M_6\).
+If a minimum-cost correction fails, the faults and correction together contain a path across the patch \cite{dennisTopologicalMemory}. Excluding locally suboptimal paths with Tomar's labels \cite{tomarWeightedPaths,tomarOptimal} and restarting at group changes gives a contracting count for \(Q_g\) at \(x/g\le0.013\) for large \(d\).
 
-\textit{Why the switch works.}---The last word of \(M_g\) gives successive differences of the crossing parities of \(H=2j+1\) rows bounding the strip layers. Of the two compatible strings, we choose the one closer to a matching estimate from earlier readings. Its first bit predicts the logical flip. Failure requires more than \(H/2\) wrong row estimates.
+For \(P\), revealing each edge input with probability \(\rho_e^2\) and erasing it otherwise bounds the original mean squared posterior bias from above \cite{pwPercolation,abbeBoixPercolation,bounded}. An erased crossing makes both logical values equiprobable. Thus the bound is at most the probability \(\mathcal D\) of no erased crossing. At \(x=0.0763\) one diagonal orientation suffices for supercritical triangular percolation at large \(d\) \cite{grimmettManolescuInhomogeneous}, so \(\mathcal D\) decays exponentially.
 
-Each residual path flips the rows between its endpoint depths. A side-to-side crossing flips all rows but is exponentially unlikely. The last reading flips rows independently with probability below \(0.281\) each. For fixed \(g\ge24\) in Eq.~(\ref{opposite}), paths between endpoints at the final time, paths from there to a side and flips at closure affect at most \(0.171H\), \(0.023H\) and \(0.305H\) rows, respectively, except with probability exponentially small in \(H\) at large \(j\) (Sec.~S3). Their sum is below \(H/2\).
+Together these bounds distinguish the strip from whole layers when \(d=2gj+1\) with fixed \(g\ge6\). At \(x=0.001\) the ratio \(R_P/R_{Q_g}\) vanishes exponentially. Over \(0.0763\le x\le 0.013g\) the reciprocal vanishes exponentially (Theorem~S3).
 
-\textit{Bounds at \(0.2\%\) noise.}---To obtain Eq.~(\ref{sep}), round edge rates for \(P\) down and reveal the independent flips restoring them. Also reveal the 24 vertical and 46 diagonal variables crossing the cut after round 12. Subtracting their contributions leaves two independent intervals.
+Error at most \(r\) requires mean absolute bias at least \(1-2r\) on retained shots. Cauchy--Schwarz gives \(q(1-2r)^2\le\mathcal D\). At \(d=121\) in Fig.~\ref{fig:scale}, \(\mathcal D\le0.008829\) and \(R_{M_6}(1)\le0.037169\) give \(q\le0.010305\) for \(P\) to match \(M_6\).
 
-For interval posterior errors \(r_1,r_2\), the XOR has error \(Z=r_1+r_2-2r_1r_2\). For acceptance probability \(a\) and cutoff \(0\le\tau\le1/2\),
-\[
- aZ+(1-a)\tau\ge\min(Z,\tau).
-\]
-The aided receiver can imitate the original one. Taking expectations at \(\mathbb E a=q\) therefore bounds the joint probability of error and acceptance (Sec.~S1),
-\begin{equation}
- qR_P(q)\ge\mathbb E\min(Z,\tau)-(1-q)\tau .
- \label{trim}
-\end{equation}
+\textit{From strip estimates to a decision.}---To choose between the two row patterns, the decoder draws a second history conditional on the same earlier reports. Inside regions isolated from outside faults, the two histories are conditionally independent with the same law. The mean product of their row signs is the square of a conditional mean, hence nonnegative. Counting paths that reach the last reading bounds how often the remaining faults reverse a vote. This gives the decay for \(M_g\) in Eq.~(\ref{opposite}) (Sec.~S4).
 
-We use \(\tau=0.5\) for full retention and \(\tau=0.34\), chosen on pilot data, to bound the discard fraction. With \(n=12{,}000\) independent test observations, we subtract \(\tau\sqrt{\ln(300)/(2n)}+10^{-8}\) from each sample mean to account for sampling \cite{hoeffding} and rounding. The lower limits are \(0.158122\) and \(0.145024\), respectively.
-
-For \(Q\), 9,771 matching failures in 100,000 trials give a corrected upper limit of \(0.100284\) \cite{clopper} (Sec.~S4) at any \(q>0\) by independent thinning. The three tails of at most \(1/300\) give 99\% joint confidence. At \(\tau=0.34\), Eq.~(\ref{trim}) requires \(q\le48744/59929\) to reach this error on \(P\).
+\textit{Finite noise tolerance.}---At fixed \(d\), the tolerable rates for \(P\) and \(M_g\) can be ordered without finding either optimal decoder. An erasure crossing probability above 0.36 gives \(R_P(1)>(1-\sqrt{1-0.36})/2=0.1\). A matching error below 0.1 on the strip projection of \(M_g\) gives an upper bound on \(R_{M_g}(1)\). Inverting binomial tails at these two tests gives the triangles in Fig.~\ref{fig:curve}(b) (Sec.~S5).
 \end{document}

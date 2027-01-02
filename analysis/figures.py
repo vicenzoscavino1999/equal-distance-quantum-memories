@@ -1,5 +1,4 @@
 """Regenerate the vector figures with ReportLab 4.4.9, from the archived counts."""
-from collections import Counter
 from fractions import Fraction as F
 from math import log
 from pathlib import Path
@@ -12,7 +11,6 @@ from reportlab.pdfgen import canvas
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'figures'
-data = json.loads((HERE/'rounds/estimates/stats_independent.json').read_bytes())
 for name,f in [('R','Vera'),('B','VeraBd')]:
     pdfmetrics.registerFont(TTFont(name,str(Path(reportlab.__file__).parent/'fonts'/(f+'.ttf'))))
 ink, muted, grid = '#112A40','#425971','#BCCBD4'
@@ -59,8 +57,6 @@ def arrow(x,y,X,Y,col,lw=1.3):
     assert abs(dx)+abs(dy)==1
     line(x,y,X-4*dx,Y-4*dy,col,lw)
     path([(X,Y),(X-4.8*dx+2.7*dy,Y-4.8*dy+2.7*dx),(X-4.8*dx-2.7*dy,Y-4.8*dy-2.7*dx)],col)
-def lower(q):
-    return max((F(a)-F(u)*(1-q))/q for u,a in data['tau_bounds'].items())
 
 def fig1():
     """Three schedules on a distance-13 patch, drawn with three groups per layer."""
@@ -103,14 +99,14 @@ def fig1():
                 dot(x+(k+.5)*dx,y+(j+.5)*dy-.35,.5,(blue if kind=='P' else teal) if seen else '#A9B7C0')
     text(144,9,'(b)   12 bits per reading',9.1,ink,True)
     text(280,9,'d = 13, g = 3',8,muted)
-    text(482,8,'Error limit',7.9,ink,True,'c')
+    text(482,8,'(c) Large d',7.8,ink,True,'c')
     cols=[214,259,322,367]
     for x,t in zip(cols,['1','2','T−1','T (last)']):
         text(x+20,25,t,7.6,ink if x==367 else muted,x==367,'c')
     text(206,25,'Reading',7.6,muted,False,'r')
     text(433,25,'Distance',7.6,muted,False,'c')
-    text(482,16.5,'as d grows',7.6,muted,False,'c')
-    text(482,25,'g ≥ 24',7.6,ink,True,'c')
+    text(482,16.5,'g ≥ 11',7.6,muted,False,'c')
+    text(482,25,'Error limit',7.7,ink,True,'c')
     for i,(name,sub,col,kinds) in enumerate([('P','repeated',blue,'PPPP'),('Q','repeated',teal,'QQQQ'),('M','Q, then P last',orange,'QQQP')]):
         y=33+51*i
         if i==2:box(140,y-7,370,50.5,pale['M'])
@@ -126,7 +122,7 @@ def fig1():
     line(455,1,455,180,grid,.6)
     c.save()
 
-def fig2():
+def fig3():
     """Simultaneous bounds. Each point is a separate, fixed-size comparison."""
     tab=json.loads((HERE/'six/panel.json').read_bytes())['bounds']
     switch=json.loads((HERE/'six/switch.json').read_bytes())['bounds']
@@ -135,7 +131,7 @@ def fig2():
     assert [r['d'] for r in tab if r['P_min']>r['Q_max']]==sizes[2:]
     kept=[r for r in switch if r['discard_min']>0]
     assert [r['d'] for r in switch if r['gap_min']>0]==[r['d'] for r in kept]==sizes[3:]
-    begin('figure2',176,'Error and required attempts for ten patch sizes')
+    begin('figure3',176,'Error and required attempts for ten patch sizes')
     text(1,9,'(a)   Bounds on optimal logical error (%)',9.1,ink,True)
     X=lambda i:30+24*i
     Y=lambda v:146-120*v/500000
@@ -169,107 +165,67 @@ def fig2():
     text(X(3),171,'Patch distance d',8,ink,False,'c')
     c.save()
 
-def fig3():
-    """Order of the optimal errors at five noise rates, and two families of hardware maps."""
-    limits=json.loads((HERE/'crossover/results.json').read_bytes())
-    samples=sorted(limits['cases'],key=lambda r:r['p'])
-    assert [(r['p'],r['upper']) for r in samples]==[(80,'P'),(85,'P'),(165,'Q'),(170,'Q')]
-    # Each marker is the readout compared with P. The third entry says whether P errs less.
-    pts=[(r['p'],'Q',r['upper']=='P',F(r['U'])/F(r['L'])) for r in samples]
-    pts+=[(200,'Q',False,F(data['U'])/lower(F(1))),(200,'M',False,F('0.128248')/lower(F(1)))]
-    begin('figure3',168,'Fixed width, full retention')
-    text(1,9,'(a)   Which readout errs less at d = 25',9.1,ink,True)
-    x0,x1=31,238
-    X=lambda p:x0+(p-70)*(x1-x0)/143
-    Y=lambda r:83-50*log(float(r))/log(2)
-    top,base=28,138
-    box(x0,top,x1-x0,Y(1)-top,'#E3F4F0');box(x0,Y(1),x1-x0,base-Y(1),'#E6EEFA')
-    for r in (.5,1,2):
-        line(x0,Y(r),x1,Y(r),ink if r==1 else grid,.9 if r==1 else .45)
-        text(x0-4,Y(r)+2.6,'%g'%r,7.5,muted,False,'r')
-    text(x0,22.5,'Error of P divided by error of the other readout',7.6,muted)
-    text(x0+6,46,'P errs more',8.2,teal,True);text(x1-6,127,'P errs less',8.2,blue,True,'r')
-    # The two inner rates bracket at least one P/Q crossing.
-    y=Y(1)+7
-    line(X(85),y,X(165),y,ink,.85)
-    for p in (85,165):line(X(p),y-3,X(p),y,ink,.85)
-    text((X(85)+X(165))/2,y+10,'P/Q crosses 1 in this range',7.6,ink,False,'c')
-    for p,other,less,ratio in pts:
-        assert 0<ratio<1
-        x,y,col=X(p),Y(ratio if less else 1/ratio),orange if other=='M' else teal
-        arrow(x,y,x,y+(13 if less else -13),col);mark(x,y,other)
-        if p in (85,200):text(x+(7 if less else -7),y+2.6,other,8,col,True,'l' if less else 'r')
-    line(x0,base,x1,base,muted)
-    for p in (80,120,160,200):
-        line(X(p),base,X(p),base+2.5,muted)
-        text(X(p),base+11,'%.2f'%(p/1000),7.5,muted,False,'c')
-    text((x0+x1)/2,163,'Circuit noise p (%)',8,ink,False,'c')
-    line(252,1,252,165)
-
-    # Whiskers are extrema of the whole family, including every tie.
-    # Quantiles use the order statistic with rank ceil(n*q).
-    counts=json.loads((HERE/'finite/counts.json').read_bytes())
-    text(262,9,'(b)   Seven-bit maps on Kunlun',9.1,ink,True)
-    X=lambda pct:290+(pct-27)*(214/14)
-    for v in (28,31,34,37,40):
-        line(X(v),20,X(v),138,grid,.45)
-        text(X(v),149,str(v),7.5,muted,False,'c')
-    line(290,138,504,138,muted)
-    def label(x,y,t,col,b=True,align='l'):
-        width=pdfmetrics.stringWidth(t,'B' if b else 'R',7.6)
-        box(x-(width if align=='r' else 0)-1.5,y-7.2,width+3,9.4,'#FFFFFF');text(x,y,t,7.6,col,b,align)
-    for j,b in enumerate('XZ'):
-        v=counts[b]
-        top=22+60*j
-        text(264,top+29,b,11,ink,True)
-        ends=[]
-        for i,(key,clr,name) in enumerate([('extensions',teal,'63 maps of distance two'+' or three'*j),('distance_three',blue,'%s maps of distance three')]):
-            a=sorted(Counter(dict(v[key])).elements())
-            n=len(a)
-            assert n==((63,4268),(63,19001))[j][i]
-            l,t,m,u,r=[X(100*z/v['shots']) for z in (a[0],a[(n-1)//4],a[(n-1)//2],a[(3*n-1)//4],a[-1])]
-            assert 290<=l<=t<m<u<=r<=504
-            y=top+13+26*i
-            ends.append(l if i else r)
-            line(l,y,r,y,clr,1.05)
-            for z in (l,r):line(z,y-3,z,y+3,clr,1)
-            box(t,y-4,u-t,8,clr);line(m,y-4,m,y+4,'#FFFFFF',.95)
-            if i:label(r,y+13.5,name%f'{n:,}',clr,align='r')
-            else:label(r+7,y+2.7,name,clr)
-        # Every extension beats every distance-three map in X. The families overlap in Z.
-        assert (ends[1]>ends[0])==(j==0)
-        if j==0:
-            y=top+26
-            line(ends[0],y,ends[1],y,ink,.8)
-            for z in ends:line(z,y-3,z,y+3,ink,.8)
-            label(ends[1]+6,y+2.7,'%.2f percentage points'%((ends[1]-ends[0])*14/214),ink,False)
-    line(262,80,504,80)
-    text(397,163,'Observed word error at full retention (%)',8,ink,False,'c')
+def tolerance():
+    """Figure 2. The two panels show different quantities at 10% word error."""
+    rows=json.loads((HERE/'six/tolerance.json').read_bytes())['results']
+    begin('figure2',186,'Tolerable noise and its gain at ten percent logical error')
+    t,b=24,132
+    def axes(x0,x1,y0,y1,yt,ticks):
+        def xx(d):return x0+(x1-x0)*log(d/25)/log(241/25)
+        def yy(v):return b-(b-t)*(v-y0)/(y1-y0)
+        for v in yt:
+            y=yy(v)
+            emph=(v==1 and y1>1)
+            line(x0-3,y,x1+3,y,muted if emph else '#DAE2E8',.68 if emph else .50,emph)
+            text(x0-7,y+2.65,('%.2f'%v if y1<1 else ('%.1f'%v)+'×'),7.1,muted,False,'r')
+        line(x0-3,b,x1+3,b,muted,.6)
+        for v in ticks:
+            x=xx(v)
+            line(x,b,x,b+2.5,muted)
+            text(x,b+12,str(v),7.4,muted,False,'c')
+        text((x0+x1)/2,b+25,'Distance d (log scale)',8,ink,False,'c')
+        return xx,yy
+    def series(xx,yy,field,col,kind):
+        pts=[]
+        for r in rows:
+            m,l,h=r[field]
+            x=xx(r['d'])
+            y=yy(m)
+            pts.append((x,y))
+            line(x,yy(l),x,yy(h),col,.82)
+            for v in [l,h]:line(x-2.4,yy(v),x+2.4,yy(v),col,.82)
+        path(pts,col,1.20)
+        for x,y in pts:
+            if kind:mark(x,y,kind,.86)
+            else:dot(x,y,2.25,ink)
+    def triangle(x,y):
+        path([(x,y-3.3),(x-3.2,y+2.3),(x+3.2,y+2.3)],teal)
+    ticks=[25,49,73,121,169,241]
+    text(1,9,'(a)   Scaled noise at 10% error',9.2,ink,True)
+    text(259,9,'(b)   Tolerance ratio, M / P',9.2,ink,True)
+    line(250,3,250,162,'#CBD6DF',.6)
+    X,Y=axes(31,213,.026,.134,[.04,.06,.08,.10,.12],ticks)
+    series(X,Y,'p',blue,'P')
+    series(X,Y,'m',orange,'M')
+    for kind,lab,col in [('m','M',orange),('p','P',blue)]:
+        text(221,Y(rows[-1][kind][0])+3.1,lab,9.3,col,True)
+    text(36,32,'(d + 1) p',8.5,muted)
+    X,Y=axes(288,475,.40,3.1,[.5,1,1.5,2,2.5,3],ticks)
+    series(X,Y,'gain',ink,None)
+    for r in rows:
+        x,y=X(r['d']),Y(float(F(r['gain_opt_min'])))
+        triangle(x,y)
+    for v,col in [(rows[-1]['gain'][0],ink),(float(F(rows[-1]['gain_opt_min'])),teal)]:
+        text(480,Y(v)+2.8,('%.2f×'%v),8.2,col,True)
+    text(1,181,'Matching',7.8,muted,True)
+    mark(53,178,'P',.78);text(60,181,'Whole layers',7.6,blue)
+    mark(123,178,'M',.78);text(130,181,'Switch',7.6,orange)
+    dot(170,178,2.2,ink);text(177,181,'Gain (95% intervals)',7.6,ink)
+    triangle(286,178);text(295,181,'Lower bound on optimal gain (99.9%)',7.6,teal)
     c.save()
 
-def retention():
-    """Supplementary curve: the distance-25 bounds as shots are discarded."""
-    begin('retention',150,'Bounds on optimal error against retention',330)
-    x0,x1,top,base=26,318,20,120
-    X=lambda q:x0+(q-82)/18*(x1-x0)
-    Y=lambda z:base-(z-9.3)*(base-top)/7.3
-    pts=[(X(i/10),Y(100*float(lower(F(i,1000))))) for i in range(820,1001)]
-    flat=Y(100*float(F(data['U'])))
-    path(pts+[(x1,flat),(x0,flat)],'#DEF3ED')
-    for v in (10,12,14,16):
-        line(x0,Y(v),x1,Y(v));text(x0-5,Y(v)+2.6,str(v),7.5,muted,False,'r')
-    line(x0,base,x1,base,muted)
-    for v in range(82,101,3):
-        line(X(v),base,X(v),base+2.5,muted);text(X(v),base+11,str(v),7.5,muted,False,'c')
-    path(pts,blue,1.65);line(x0,flat,x1,flat,teal,1.7)
-    text(0,9,'Optimal logical error (%)',8,muted)
-    text(X(90),Y(13.1),'P repeated, lower bound',8,blue,True,'r')
-    text(X(99.7),flat-5,'Q repeated, upper bound',8,teal,True,'r')
-    text((x0+x1)/2,146,'Shots kept (%)',8,ink,False,'c')
-    c.save()
 
 if __name__=='__main__':
     fig1()
-    fig2()
+    tolerance()
     fig3()
-    retention()

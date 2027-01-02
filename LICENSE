@@ -29,13 +29,12 @@ original figures and author-created data under the Creative Commons
 Attribution 4.0 International License (CC BY 4.0).
 https://creativecommons.org/licenses/by/4.0/
 
-Please credit Vicenzo Scavino Alfaro, "Equal Effective Distance,
-Exponentially Different Logical Error Rates in Quantum Memories",
-https://doi.org/10.5281/zenodo.25816250, link to the license and identify any changes.
+Please credit Vicenzo Scavino Alfaro, "Logarithmic Gain in Quantum Memory
+Noise Tolerance at Fixed Readout Width", https://doi.org/10.5281/zenodo.25889408,
+link to the license and identify any changes.
 
-The Kunlun records were derived from ZhideLu, Exp_BivariateBicycleCode
-v1.1.3, https://doi.org/10.5281/zenodo.17706106 (CC BY 4.0). The packed
-files contain detector bits and reconstructed logical words in the
-original row order. See the README for source files and attribution.
+Earlier circuit benchmarks were released by Vicenzo Scavino Alfaro with
+"Equal Effective Distance, Exponentially Different Logical Error Rates in
+Quantum Memories" at https://doi.org/10.5281/zenodo.25816250.
 
 Third-party code and software dependencies retain their original licenses.

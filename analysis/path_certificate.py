@@ -1,4 +1,4 @@
-"""Exact five-step path test for Supplemental Sec. S3.
+"""Exact five-step path test for Supplemental Sec. S4.
 
 Direction, error label and time boundary determine each weight. We keep
 integer costs as triples and use only monotone paths between paired
@@ -169,10 +169,10 @@ def constants():
     keep = F(9999, 10000)
     margin = keep*sum(z)-keep**3*prod(z)-1
     assert z[0] > F(45, 100) and margin > F(51767, 10**8)
-    print('S3 states, transitions, wall rows:', *sizes)
-    print('S3 maximum ratios (units of 1e-10):', warm['ceil_1e10'], cold['ceil_1e10'])
-    print('S3 relaxed minimum (units of 1e-10):', relaxed['floor_1e10'])
-    print('S3 triangular margin, lower bound (units of 1e-12):', int(margin*10**12))
+    print('S4 states, transitions, wall rows:', *sizes)
+    print('S4 maximum ratios (units of 1e-10):', warm['ceil_1e10'], cold['ceil_1e10'])
+    print('S4 relaxed minimum (units of 1e-10):', relaxed['floor_1e10'])
+    print('S4 triangular margin, lower bound (units of 1e-12):', int(margin*10**12))
     return dict(states=sizes[0], transitions=sizes[1], extra_wall_rows=sizes[2],
                 warm=warm, cold=cold, relaxed=relaxed, index=j,
                 with_interfaces=str(joint), opening_lower_at_10001=list(map(str, z)),

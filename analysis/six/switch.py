@@ -4,7 +4,19 @@ The receiver sees the six-group parities of the first d-1 differences and, for t
 difference, the sum over each retained layer. The remaining transmitted bits are ignored,
 so matching failures bound the optimal error from above. Sizes, trials, seeds and tails
 were fixed before sampling."""
-from panel import *
+from concurrent.futures import ProcessPoolExecutor
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+
+import numpy as np
+import pymatching as pm
+from intermediate import F, L, R, M, build, one_sided, sc
+from panel import PANEL, DEN, N, SIZES, cp_up
+
+SWITCH = Path(__file__).with_name("switch.json")
 
 LAST_SEED=731910000
 BATCHES,PER_BATCH=10,2000
@@ -76,7 +88,7 @@ def sample(workers):
     return rows
 
 def limits(rows):
-    panel={b['d']:b for b in json.loads(Path('panel.json').read_text())['bounds']}
+    panel={b['d']:b for b in json.loads(PANEL.read_bytes())['bounds']}
     out=[]
     for r in rows:
         b=panel[r['d']]
@@ -88,7 +100,7 @@ def limits(rows):
 
 def table(bounds):
     pct=lambda v:f'{v//10000}.{v%10000:04d}'
-    panel={b['d']:b for b in json.loads(Path('panel.json').read_text())['bounds']}
+    panel={b['d']:b for b in json.loads(PANEL.read_bytes())['bounds']}
     lines=[]
     for t in bounds:
         b=panel[t['d']]
@@ -100,14 +112,17 @@ def table(bounds):
 
 if __name__=='__main__':
     for d in (13,25):check_graph(d,6)
+    if '--sample' in sys.argv and SWITCH.exists():
+        raise FileExistsError(SWITCH)
     if '--sample' in sys.argv or '--replay' in sys.argv:
         rows=sample(12 if '--sample' in sys.argv else 4)
     if '--sample' in sys.argv:
-        assert not Path('switch.json').exists()
-        Path('switch.json').write_text(json.dumps(dict(data=rows,bounds=limits(rows)),indent=1)+'\n',newline='\n')
-    ref=json.loads(Path('switch.json').read_text())
+        SWITCH.write_text(json.dumps(dict(data=rows,bounds=limits(rows)),indent=1)+'\n',newline='\n')
+    ref=json.loads(SWITCH.read_bytes())
     if '--replay' in sys.argv:assert rows==ref['data']
     assert [r['d'] for r in ref['data']]==list(SIZES) and all(r['n']==N for r in ref['data'])
+    for r in ref['data']:
+        assert r['g']==6 and F(r['x'])==X and r['seed']==LAST_SEED+10*r['d']+6
     assert limits(ref['data'])==ref['bounds']
     root=Path(__file__).resolve().parents[2]
     text=table(ref['bounds'])

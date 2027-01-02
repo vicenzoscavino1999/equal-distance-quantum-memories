@@ -1,13 +1,14 @@
 """Separate finite-size test. All random draws are at rounded, one-sided dyadic rates."""
-import sys,os,math,time,json,hashlib,platform
+import hashlib
+import math
+import sys
+import time
 from functools import lru_cache
 from pathlib import Path
 from fractions import Fraction as F
 import numpy as np
-import scipy,scipy.sparse as sp
-from scipy.stats import beta
+import scipy.sparse as sp
 import pymatching as pm
-import stim
 base=Path(__file__).resolve().parent
 sys.path.insert(0,str(base.parent))
 import scaling as sc
@@ -17,7 +18,6 @@ M=2**53
 def build(d,g):
     # Three slices are enough for every signature. Repeat the bulk and move the last slice.
     n=d*(d-1)
-    h=(d-1)//g
     def idx(v):
         if v==L:return n
         if v==R:return n+1

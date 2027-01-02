@@ -1,4 +1,4 @@
-"""Uniform distance for a nonlinear final word (End Matter, S2 and S3).
+"""Uniform distance for a nonlinear final word (End Matter and S1).
 
 Readout labels are arbitrary. Conflicts come from physical locations, before
 any decoding. In a signature the logical bit is just above the detector bits.
@@ -217,7 +217,7 @@ def confirm(d,T):
     if d == T == 25:
         assert (k, n, len(edges), pairs) == (312, 7800, 889, 288)
 
-    # Compare the two column histories from S2. Their entire prefix is zero.
+    # Compare the two column histories from S1. Their entire prefix is zero.
     base = xor_all(cols[i,1] for i in range(2,d+1,2))
     altered = base ^ cols[1,1]
     mark = 1 << k
